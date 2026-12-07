@@ -1,0 +1,85 @@
+name: northgate-lab
+
+x-challenge: &challenge
+  restart: "no"
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 128
+  mem_limit: 256m
+
+services:
+  noticeboard:
+    <<: *challenge
+    build: ./northgate-noticeboard/source
+    ports:
+      - "127.0.0.1:8101:1000"
+    networks:
+      - noticeboard
+
+  scrapbook:
+    <<: *challenge
+    build: ./santa-scrapbook/source
+    ports:
+      - "127.0.0.1:8102:1000"
+    networks:
+      - scrapbook
+
+  wish-desk:
+    <<: *challenge
+    build: ./midnight-wish-desk/source
+    ports:
+      - "127.0.0.1:8103:1000"
+    networks:
+      - wish-desk
+
+  station:
+    <<: *challenge
+    build: ./last-train-before-midnight/source
+    ports:
+      - "127.0.0.1:8104:1000"
+    networks:
+      - station
+
+  bookshop:
+    <<: *challenge
+    build: ./fir-and-fable-notice/source
+    ports:
+      - "127.0.0.1:8105:1000"
+    networks:
+      - bookshop
+
+  album:
+    <<: *challenge
+    build: ./december-album/source
+    ports:
+      - "127.0.0.1:8106:1000"
+    networks:
+      - album
+
+  picture-house:
+    <<: *challenge
+    build: ./holly-picture-house/source
+    ports:
+      - "127.0.0.1:8107:1000"
+    networks:
+      - picture-house
+
+  studio:
+    <<: *challenge
+    build: ./snow-globe-studio/source
+    ports:
+      - "127.0.0.1:8108:1000"
+    networks:
+      - studio
+
+networks:
+  noticeboard:
+  scrapbook:
+  wish-desk:
+  station:
+  bookshop:
+  album:
+  picture-house:
+  studio:
