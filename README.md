@@ -38,7 +38,7 @@ docker build -t noticeboard .
 docker run --rm -p 1000:1000 noticeboard
 ```
 
-Nothing here runs as root, and no challenge touches the host filesystem.
+Nothing here mounts the host filesystem.
 
 ## Layout
 
