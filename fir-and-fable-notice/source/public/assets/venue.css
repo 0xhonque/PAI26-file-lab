@@ -1,0 +1,49 @@
+/* venue: fir and fable notice */
+body[data-venue="fir-and-fable-notice"]{--field:var(--fir)}
+
+h1{letter-spacing:-.03em}
+.sub{
+  margin:.7rem 0 0;font-family:var(--civic);font-weight:550;font-size:1rem;line-height:1.4;
+  color:color-mix(in srgb,var(--snow) 84%,var(--fir));
+}
+
+.masthead nav{grid-column:1/-1}
+.masthead nav ul{
+  list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin:0;padding:.9rem 0 .15rem;
+  font-family:var(--civic);font-weight:650;font-size:1rem;
+}
+.masthead nav a{
+  display:inline-block;padding:.35rem 0;color:var(--snow);text-decoration:none;
+  border-bottom:2px solid transparent;
+}
+.masthead nav a:hover,.masthead nav a:focus-visible{border-bottom-color:var(--lantern)}
+
+.board{
+  display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:clamp(1.25rem,3vw,2.5rem);
+  padding:clamp(1.75rem,4vw,2.75rem) 0 0;align-items:start;
+}
+.board main{min-width:0;max-width:38rem}
+.notice{border-left:4px solid var(--fir)}
+[data-result="ok"]{font-family:var(--civic);font-weight:650;color:var(--fir)}
+
+.strip{background:var(--fir);padding:clamp(.75rem,2vw,1.1rem)}
+.strip .scene{width:100%;max-width:16rem;margin-inline:auto}
+
+ul.pinned{list-style:none;margin:.35rem 0 0;padding:0;font-family:var(--civic);font-size:1rem}
+ul.pinned li{padding:.45rem 0;border-bottom:1px solid color-mix(in srgb,var(--fir) 24%,var(--snow))}
+ul.pinned li:last-child{border-bottom:0}
+ul.pinned a{font-weight:650;color:var(--fir);text-decoration:none;border-bottom:1px solid var(--lantern)}
+
+/* the printable sheet carries the notice and any reprint, not the window art */
+body[data-route="print"] .strip{display:none}
+body[data-route="print"] .board{grid-template-columns:1fr}
+
+/* the bookmark unfurls down the glass, once */
+@keyframes unfurl{from{transform:scaleY(.65)}to{transform:scaleY(1)}}
+.scene .bookmark{transform-box:fill-box;transform-origin:top center}
+.scene[data-play] .bookmark{animation:unfurl 420ms var(--ease) both}
+
+@media (max-width:40rem){
+  .masthead nav ul{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1rem;font-size:.9375rem}
+  .board{grid-template-columns:1fr}
+}

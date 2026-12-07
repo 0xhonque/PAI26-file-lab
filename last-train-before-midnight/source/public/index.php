@@ -7,46 +7,34 @@ $page = $_GET['page'] ?? 'pages/current.txt';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northgate Station</title>
-<style>
-:root{
-  --ink:#202c3b; --pencil:#4b5d70; --slip:#fff;
-  --venue:#233e79; --stock:#dce6fa; --rule:#687b8e;
-  --book:"Palatino Linotype",Palatino,P052,"DejaVu Serif",Georgia,serif;
-  --sign:"Trebuchet MS",Arial,"Liberation Sans","DejaVu Sans",sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;background:#eef2f6;color:var(--ink);font-family:var(--book);font-size:1.125rem;line-height:1.6;
-  font-variant-numeric:tabular-nums}
-.wrap{max-width:960px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
-.masthead{padding:clamp(1.75rem,4vw,2.75rem) 0 0}
-.toph{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem}
-h1{margin:0;font-family:var(--sign);font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.1;font-weight:700;
-  letter-spacing:.02em;color:var(--venue)}
-.badge{margin:0;font-family:var(--sign);font-size:.8125rem;font-weight:700;color:#7a3524}
-.dated{margin:.55rem 0 .9rem;font-style:italic;color:var(--pencil);font-size:.875rem}
-.cap{border-top:3px solid var(--venue);border-bottom:1px solid var(--rule)}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:0;padding:.55rem 0;font-family:var(--sign);font-size:.9375rem}
-nav a{color:var(--venue);text-decoration:none;border-bottom:1px solid transparent;padding:.3rem 0}
-nav a:hover,nav a:focus-visible{border-bottom-color:var(--venue)}
-.board{margin:2rem 0 3rem;display:grid;grid-template-columns:1fr 15rem;gap:clamp(1.5rem,4vw,2.5rem)}
-.posting{background:var(--slip);border:1px solid var(--rule);border-left:3px solid var(--venue);
-  padding:clamp(1.25rem,3vw,2rem);white-space:pre-wrap;font-size:1.0625rem;line-height:1.7;max-width:60ch}
-.side{border-top:1px solid var(--rule);padding-top:.75rem;color:var(--pencil);font-size:.9375rem;line-height:1.5}
-.side p{margin:0}
-footer{border-top:1px solid var(--rule);padding:1rem 0 3rem;color:var(--pencil);font-size:.875rem}
-:focus-visible{outline:2px solid var(--venue);outline-offset:3px}
-@media (max-width:58rem){.board{grid-template-columns:1fr}.side{border-top:1px solid var(--rule)}}
-</style>
+<link rel="preload" href="assets/fonts/sofia-sans-semi-condensed-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/eczar-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/town.css">
+<link rel="stylesheet" href="assets/venue.css">
+<script defer src="assets/town.js"></script>
 </head>
-<body>
-<div class="wrap">
+<body data-venue="last-train-before-midnight">
 <header class="masthead">
-  <div class="toph">
-    <h1>Northgate Station</h1>
-    <p class="badge">Mind the snow</p>
-  </div>
-  <p class="dated">Northgate, 23 December, after dusk</p>
-  <div class="cap">
+  <div class="wrap">
+    <div>
+      <h1>Northgate Station</h1>
+      <p class="dated">Northgate, 23 December, after dusk</p>
+      <p class="mind">Mind the snow</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 260 150" role="presentation">
+        <path d="M10 136h240" fill="none" stroke="#f3f6ff" stroke-width="4" stroke-linecap="round"/>
+        <g class="train">
+          <path d="M14 136v-30h74c20 0 38 14 38 30z" fill="#ffc44d"/>
+          <path d="M24 116h50" fill="none" stroke="#17243c" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="112" cy="122" r="6" fill="#f3f6ff"/>
+        </g>
+        <path d="M58 136V84a62 62 0 0 1 124 0v52h-10V84a52 52 0 0 0-104 0v52z" fill="#f3f6ff"/>
+        <path d="M58 84h10M172 84h10" fill="none" stroke="#233db2" stroke-width="2"/>
+        <path d="M120 8v12" fill="none" stroke="#f3f6ff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="rule"></div>
     <nav aria-label="Station pages">
       <ul>
         <li><a href="?page=pages/current.txt">Evening services</a></li>
@@ -56,11 +44,14 @@ footer{border-top:1px solid var(--rule);padding:1rem 0 3rem;color:var(--pencil);
     </nav>
   </div>
 </header>
-<div class="board">
-  <main class="posting"><?php include $page; ?></main>
-  <aside class="side"><p>Cold platform, warm soup.</p></aside>
+
+<div class="wrap">
+  <div class="board">
+    <main class="notice posting"><?php include $page; ?></main>
+    <aside class="side"><p>Cold platform, warm soup.</p></aside>
+  </div>
 </div>
-<footer>Northgate Station. Times confirmed at the signal box.</footer>
-</div>
+
+<footer><div class="wrap">Northgate Station. Times confirmed at the signal box.</div></footer>
 </body>
 </html>

@@ -1,0 +1,29 @@
+/* venue: snow globe studio */
+body[data-venue="snow-globe-studio"]{--field:var(--fir)}
+
+/* a snow page: the enamel is the dome, so the masthead stays paper */
+.masthead{background:var(--snow);color:var(--night)}
+.masthead .dated{color:color-mix(in srgb,var(--night) 72%,var(--snow))}
+.rule,.rule::after{background:var(--fir)}
+
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:clamp(1.25rem,4vw,2.75rem);padding:0 0 clamp(1.75rem,4vw,2.5rem)}
+.ledger h2{margin-top:0}
+.ledger .scene{width:clamp(5.5rem,12vw,9rem);align-self:center;justify-self:end}
+
+h2{margin:clamp(1.75rem,4vw,2.5rem) 0 .5rem}
+.tally{border-top:5px double var(--fir);border-bottom:5px double var(--fir)}
+
+/* six flecks fall 18px as one clipped group, once */
+@keyframes flecks-fall{from{transform:translateY(-18px)}to{transform:none}}
+.scene[data-play] .flecks{animation:flecks-fall 680ms var(--ease) both}
+
+.hung{list-style:none;margin:.35rem 0 0;padding:0;font-family:var(--civic);font-size:1rem}
+.hung li{padding:.55rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,var(--snow))}
+.hung li:last-child{border-bottom:0}
+.hung a{color:var(--fir)}
+
+@media (max-width:60rem){
+  .ledger{grid-template-columns:1fr}
+  .ledger .scene{justify-self:start}
+}

@@ -1,0 +1,41 @@
+/* venue: december album */
+body[data-venue="december-album"]{--field:var(--cobalt)}
+
+/* a snow page: the enamel runs down the binding, not across the masthead */
+body{border-left:clamp(8px,1.1vw,14px) solid var(--cobalt)}
+.masthead{background:var(--snow);color:var(--night)}
+.masthead .dated{color:color-mix(in srgb,var(--night) 72%,var(--snow))}
+.rule,.rule::after{background:var(--cobalt)}
+
+.lede{max-width:62ch;margin:clamp(1.75rem,4vw,2.5rem) 0 clamp(1.75rem,4vw,2.75rem);
+  font-size:1.0625rem;line-height:1.7}
+
+.plates{display:grid;grid-template-columns:1fr minmax(0,1.5fr) 1fr;
+  gap:clamp(1rem,2.5vw,1.75rem);align-items:start;padding-bottom:clamp(1.5rem,4vw,2.5rem)}
+.plates figure{position:relative;margin:0;background:var(--night);padding:.6rem}
+.plates figure > a{display:block;position:relative}
+
+/* two gold corners on every mount; the centre plate seats its pair as it arrives */
+.plates figure > a::before,.plates figure > a::after{content:"";position:absolute;width:1.1rem;height:1.1rem;
+  border:2px solid var(--lantern)}
+.plates figure > a::before{top:2px;left:2px;border-right:0;border-bottom:0}
+.plates figure > a::after{bottom:2px;right:2px;border-left:0;border-top:0}
+@keyframes corner-seat-in{from{transform:translate(-8px,-8px)}to{transform:none}}
+@keyframes corner-seat-out{from{transform:translate(8px,8px)}to{transform:none}}
+.scene[data-play] > a::before{animation:corner-seat-in 420ms var(--ease) both}
+.scene[data-play] > a::after{animation:corner-seat-out 420ms var(--ease) both}
+
+.plates figcaption{padding:.65rem .2rem .15rem;color:var(--snow);font-family:var(--civic);
+  font-size:.875rem;line-height:1.5}
+.plates figcaption a{display:inline-block;margin-top:.2rem;color:var(--lantern)}
+.plates a:focus-visible{outline-color:var(--snow)}
+
+/* the centre plate stands in for the album's scene, so town.js times its corners */
+.plates .mid{max-width:504px;width:100%;justify-self:center}
+.plates .scene{grid-row:auto;grid-column:auto;align-self:start;justify-self:center;
+  width:100%;line-height:1.5}
+
+@media (max-width:60rem){
+  .plates{grid-template-columns:1fr}
+  .plates .mid{justify-self:start}
+}

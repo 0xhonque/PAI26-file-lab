@@ -1,0 +1,33 @@
+/* venue: holly picture house */
+body[data-venue="holly-picture-house"]{--field:var(--cherry);background:var(--cherry);color:var(--snow)}
+body[data-venue="holly-picture-house"] .story{color:#f8e9ef}
+body[data-venue="holly-picture-house"] footer{border-top-color:#7d3a56;color:#eccfd9}
+
+.masthead .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+.masthead nav{grid-column:1/-1}
+.masthead a:focus-visible{outline:3px solid var(--snow)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem 1.5rem;margin:0;
+  padding:.9rem 0 .2rem;font-family:var(--civic);font-weight:650;font-size:1rem}
+nav a{display:block;padding:.4rem 0;color:var(--snow);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--lantern)}
+
+.stage{display:flex;justify-content:center;margin:clamp(1rem,3vw,2rem) 0 -.6rem}
+.scene{width:min(38rem,100%)}
+
+/* the valance halves part 16px over 520ms, leaving the gold star framed */
+@keyframes valance-part-l{from{transform:translateX(8px)}to{transform:none}}
+@keyframes valance-part-r{from{transform:translateX(-8px)}to{transform:none}}
+.scene[data-play] .valance-l{animation:valance-part-l 520ms var(--ease) both}
+.scene[data-play] .valance-r{animation:valance-part-r 520ms var(--ease) both}
+
+/* the programme is the ticket: lantern stock, two punched bites */
+.bill{position:relative;background:var(--lantern);color:var(--night);max-width:38rem;margin:0 auto;
+  padding:clamp(1.25rem,3vw,2.25rem);white-space:pre-wrap;overflow-wrap:anywhere;
+  font-size:1.0625rem;line-height:1.7}
+.bill p{margin:0 0 .85rem}
+.bill p:last-child{margin-bottom:0}
+.bill::before,.bill::after{content:"";position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;
+  border-radius:50%;background:var(--cherry)}
+.bill::before{left:-10px}
+.bill::after{right:-10px}
+.bill a:focus-visible{outline-color:var(--night)}

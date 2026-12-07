@@ -1,59 +1,100 @@
 # Design
 
-Eight small town websites, all publishing on the same winter evening. The
-shared frame makes them one place; the material of each venue makes them
-different. Everything is plain HTML and CSS in the page, with system fonts
-only, so the labs work offline.
+Eight small town websites, all publishing on the same winter evening, made to
+be read from across a snowy street. Each venue gets a broad field of enamel
+colour, oversized hand-cut lettering, and one gold object that moves once, as
+if someone has just opened for the evening. Festivity lives in the sign, the
+ticket, the postmark and the window. Inside those frames, sending a letter or
+reading a notice is ordinary town business.
 
-## Rules
+## Assets
 
-- No external assets: no web fonts, icon packs or CDN. Type comes from two
-  system stacks.
-- No JavaScript. One `<main>` per page, real labels on every control.
-- No decorative gradient washes, uniform soft shadows, repeated identical
-  cards, tracked all-caps eyebrows, or numbers used as ornament.
-- Colour carries one job per venue: an ink for names and rules, a stock for
-  the working surface. Nothing else is tinted.
-- Motion is left out rather than added for its own sake.
+Shared assets live in `assets/` at the repo root and are copied into every
+`source/public/assets/` by `./sync-assets.sh`. Docker images only ever copy
+their own `public/`, so nothing is fetched at runtime.
+
+- `assets/fonts/eczar-latin-wght.woff2` (OFL 1.1, 26 KB), weights 400 to 800,
+  display and prose.
+- `assets/fonts/sofia-sans-semi-condensed-latin-wght.woff2` (OFL 1.1, 41 KB),
+  weights 1 to 1000, controls, dates, times and tallies.
+- Licences are committed beside the fonts as `OFL-*.txt`.
+- `assets/town.css` (shared tokens, controls, layout, motion gates) and
+  `assets/town.js` (about 30 lines: one arrival, one scene trigger, native
+  submit status, result focus).
+
+Budget: 68 KB of fonts, under 10 KB of shared CSS, under 1.5 KB of JS per page.
 
 ## Tokens
 
 | Token | Hex | Job |
 |---|---|---|
-| Press ink | `#202C3B` | Body text |
-| Pencil | `#4B5D70` | Secondary text, dates, notes |
-| Frost | `#EFF4F8` | Neutral canvas |
-| Slip | `#FFFFFF` | Paper surfaces |
-| Dusk | `#202E49` | The counter in the wish desk |
+| Snow | `#F3F6FF` | Canvas and paper |
+| Night | `#17243C` | Ink and dark surrounds |
+| Cobalt | `#233DB2` | Municipal enamel |
+| Cherry | `#A31B45` | Holiday lacquer |
+| Fir | `#00584F` | Shop paint |
+| Lantern | `#FFC44D` | Brass, tickets, receipts |
 
-Type: `"Palatino Linotype", Palatino, P052, "DejaVu Serif", Georgia, serif`
-for everything printed; `"Trebuchet MS", Arial, "Liberation Sans",
-"DejaVu Sans", sans-serif` for controls, labels, times and tallies. Titles are
-700 and set tight; body is 400 at 1.6 to 1.7 line height; prose stays inside
-68 characters.
+Snow on Night is 14.36:1, Snow on Cobalt 8.16:1, Snow on Cherry 6.94:1, Snow
+on Fir 7.75:1, Lantern on Night 9.79:1. Lantern on Snow is ornament only.
+Errors are Cherry text on Snow with the corrective sentence beside it.
 
-Spacing runs on a 4px base with 24 to 32px between groups. Corners are square
-everywhere except controls, which take 4px.
+Type: Eczar for display and prose at 800 / 700 / 400, headline
+`clamp(2.375rem, 5vw, 4.125rem)` at 1.04 line height and −.025em tracking,
+prose 1.125rem at 1.62 and 68 characters. Sofia Sans Semi Condensed for
+controls, nav, dates, captions and figures, 650 / 550, tabular numerals where
+numbers are compared.
+
+Space runs on a 4px base: 8 inside groups, 16 between controls, 24 panel
+padding, 40 between sections, 64 before the footer. The shell is 78rem with
+fluid gutters. Stock is square; controls take 6px; pins and ticket bites are
+round. A 1px rule structures, a 3px Lantern stripe closes the masthead, a
+dashed line means a fold or a perforation.
+
+## Motion
+
+One arrival, never a light show. Everything is readable at first paint. The
+Lantern stripe draws left to right over 300ms, then the venue's gold object
+plays once when it is 25% in view:
+
+| Venue | Object | Beat |
+|---|---|---|
+| northgate noticeboard | middle lantern of three | 420ms, lantern lights |
+| santa scrapbook | postmark stamp | 420ms, seats from −8° |
+| midnight wish desk | bell clapper | 520ms, swings and rests |
+| last train before midnight | train nose in the arch | 420ms, 28px slide |
+| fir and fable | window bookmark | 420ms, unfurls |
+| december album | photo corners | 420ms, seat inward |
+| holly picture house | valance halves | 520ms, part 16px |
+| snow globe studio | dome with six flecks | 680ms, one snowfall |
+
+`cubic-bezier(.16,1,.3,1)` throughout. Hover and press are 120ms colour
+changes with no movement. Focus rings are 3px, Snow on dark fields and Night
+on light. Reduced motion removes every animation and leaves the final art.
 
 ## Venues
 
-| Venue | Ink | Stock | What it is made of |
-|---|---|---|---|
-| Northgate Noticeboard | `#254B65` | `#DCEAF2` | Posting rail, pinned sheet |
-| Santa Scrapbook | `#733753` | `#F2DDE7` | Postcard reverse with a seam |
-| Midnight Wish Desk | `#745021` | `#FAE2A9` | Counter, tear-off receipt |
-| Northgate Station | `#233E79` | `#DCE6FA` | Enamel board with a cap rule |
-| Fir & Fable | `#254A41` | `#DEEAE2` | Bookcloth and a window bill |
-| December Album | `#39334E` | `#E9E2F2` | Mounted prints with photo corners |
-| Holly Picture House | `#51253D` | `#F5D9B0` | Ticket with punched notches |
-| Snow Globe Studio | `#225B66` | `#DCEFF0` | Press ledger with double rules |
+| Venue | Field | Object |
+|---|---|---|
+| northgate noticeboard | Cobalt | three lanterns, one lit |
+| santa scrapbook | Cherry | perforated postmark |
+| midnight wish desk | Night | brass bell |
+| last train before midnight | Cobalt | train in a snow arch |
+| fir and fable notice | Fir | four-pane window, bookmark |
+| december album | Snow, Cobalt spine | mounted plates, photo corners |
+| holly picture house | Cherry | valance over a punched ticket |
+| snow globe studio | Snow, Fir dome | globe and flecks |
 
-Every masthead carries a printer's rule and a true-italic line naming the town
-and the date. That line is the one repeated typographic quirk.
+## Rules
 
-## Content rules
-
-Copy stays ordinary service language. No page names the vulnerability or
-winks at the reader. Seasonal detail lives in what the venues actually do:
-mulled cordial, soup on board, cocoa at intermission, a lost mitten, cards
-collected before the thaw.
+- No framework and no build step. PHP renders the page, CSS does the rest, and
+  the only script is `town.js`.
+- No CDN, no runtime fetch, no remote fonts or images, no tracking.
+- No decorative gradient washes, no identical rounded cards, no uniform soft
+  shadows, no tracked all-caps eyebrows, no middle-dot metadata, no monospace
+  micro-labels, no arrows on links, no ornamental numbering, no emoji, no
+  confetti, no audio, no loops.
+- Copy stays ordinary service language and never names the vulnerability.
+- Contract: one `main` per page; `form[data-form]` plus `[data-status]` and
+  `[data-result]`; `body[data-venue]`; `data-play` on `.scene`; the original
+  `.story .note .stamp .receipt .read .alert .notice .tally` classes stay.

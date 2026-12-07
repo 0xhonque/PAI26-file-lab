@@ -20,84 +20,85 @@ $cards = array_values(array_filter(glob('cards/*') ?: [], fn($c) => basename($c)
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Snow Globe Studio</title>
-<style>
-:root{
-  --ink:#202c3b; --pencil:#4b5d70; --slip:#fff;
-  --venue:#225b66; --stock:#dceff0; --rule:#687b8e;
-  --book:"Palatino Linotype",Palatino,P052,"DejaVu Serif",Georgia,serif;
-  --sign:"Trebuchet MS",Arial,"Liberation Sans","DejaVu Sans",sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;background:#f0f6f7;color:var(--ink);font-family:var(--book);font-size:1.125rem;line-height:1.6;
-  font-variant-numeric:tabular-nums}
-.wrap{max-width:900px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
-.masthead{padding:clamp(2rem,5vw,3.25rem) 0 1rem}
-h1{margin:0;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.1;font-weight:700;color:var(--venue)}
-.dated{margin:.55rem 0 1.1rem;font-style:italic;color:var(--pencil);font-size:.875rem}
-hr.rule{border:0;border-top:1px solid var(--rule);margin:0}
-h2{margin:2rem 0 .6rem;font-size:1.5rem;line-height:1.25;font-weight:700;color:var(--venue)}
-.tally{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;
-  border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:.85rem 0;margin:0 0 .9rem}
-.tally p{margin:0}
-.tally .count{font-family:var(--sign);font-size:1.25rem;font-weight:700;white-space:nowrap}
-.story{margin:0 0 1rem;color:var(--pencil);font-size:1rem;line-height:1.6;max-width:52ch}
-.note{margin:.75rem 0 1rem;color:#8a2f3f;font-family:var(--sign);font-size:.9375rem}
-form{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin:1.25rem 0}
-label{font-family:var(--sign);font-size:.9375rem;font-weight:700}
-input[type=file]{font-family:var(--sign);font-size:.9375rem;max-width:18rem;flex:0 0 auto}
-button{font-family:var(--sign);font-size:.9375rem;font-weight:700;background:var(--venue);color:var(--slip);
-  border:0;border-radius:4px;padding:.7rem 1.1rem;min-height:44px;cursor:pointer}
-button:hover{background:var(--ink)}
-ul.hung{list-style:none;margin:.35rem 0 0;padding:0;font-family:var(--sign);font-size:.9375rem}
-ul.hung li{padding:.45rem 0;border-bottom:1px solid #c9dfe1}
-ul.hung li:last-child{border-bottom:0}
-a{color:var(--venue);text-underline-offset:3px}
-footer{border-top:1px solid var(--rule);margin-top:2.5rem;padding:1rem 0 3rem;color:var(--pencil);font-size:.875rem}
-:focus-visible{outline:2px solid var(--venue);outline-offset:3px}
-</style>
+<link rel="preload" href="assets/fonts/eczar-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/town.css">
+<link rel="stylesheet" href="assets/venue.css">
+<script defer src="assets/town.js"></script>
 </head>
-<body>
-<div class="wrap">
+<body data-venue="snow-globe-studio">
 <header class="masthead">
-  <h1>The Snow Globe Studio</h1>
-  <p class="dated">Northgate, 31 December, after dusk</p>
-  <hr class="rule">
+  <div class="wrap">
+    <div>
+      <h1>The Snow Globe Studio</h1>
+      <p class="dated">Northgate, 31 December, after dusk</p>
+    </div>
+    <div class="rule"></div>
+  </div>
 </header>
 
-<main>
-<h2>Workshop tally</h2>
-<div class="tally">
-  <p>This winter the studio has folded</p>
-  <p class="count">248 paper stars</p>
-</div>
-<p class="story">The tally is recounted every morning, so a number written on a card
+<main class="layout">
+  <div class="wrap">
+    <div class="ledger">
+      <div>
+        <h2>Workshop tally</h2>
+        <div class="tally">
+          <p>This winter the studio has folded</p>
+          <p class="count">248 paper stars</p>
+        </div>
+        <p class="story">The tally is recounted every morning, so a number written on a card
 is out of date by the next day. The studio wants one card that adds the count
 up each time it is opened, and shows the sum below its design header.</p>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 140 172" role="presentation">
+          <defs>
+            <clipPath id="globe"><path d="M10 98a60 60 0 0 1 120 0v44a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14Z"/></clipPath>
+          </defs>
+          <path d="M10 98a60 60 0 0 1 120 0v44a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14Z" fill="#00584f"/>
+          <g clip-path="url(#globe)">
+            <path d="M70 46L74.7 59.5 89 59.8 77.6 68.5 81.8 82.2 70 74 58.2 82.2 62.4 68.5 51 59.8 65.3 59.5Z" fill="#ffc44d"/>
+            <path d="M70 66L74.7 59.5M70 66L77.6 68.5M70 66L70 74M70 66L62.4 68.5M70 66L65.3 59.5" fill="none" stroke="#17243c" stroke-width="2"/>
+            <path d="M16 110h108v32H16z M30 142v-10a15 15 0 0 1 30 0v10z M80 142v-10a15 15 0 0 1 30 0v10z" fill="#f3f6ff" fill-rule="evenodd"/>
+            <path d="M16 114h108" fill="none" stroke="#00584f" stroke-width="2"/>
+            <g class="flecks" fill="#f3f6ff">
+              <circle cx="38" cy="62" r="2"/>
+              <circle cx="96" cy="54" r="2"/>
+              <circle cx="54" cy="96" r="2"/>
+              <circle cx="104" cy="100" r="2"/>
+              <circle cx="30" cy="110" r="2"/>
+              <circle cx="112" cy="80" r="2"/>
+            </g>
+          </g>
+          <rect x="4" y="156" width="132" height="10" rx="4" fill="#17243c"/>
+        </svg>
+      </div>
+    </div>
 
-<h2>Send a card design</h2>
-<p class="story">The presses look for a GIF marker in every design before it is
+    <h2>Send a card design</h2>
+    <p class="story">The presses look for a GIF marker in every design before it is
 pressed. Designs are hung under the file name you give them.</p>
-<form method="post" enctype="multipart/form-data">
-  <label for="card">GIF design</label>
-  <input id="card" type="file" name="card" required>
-  <button type="submit">Send to the presses</button>
-</form>
-<?php if ($msg): ?><p class="note"><?= htmlspecialchars($msg) ?></p><?php endif; ?>
+    <form data-form method="post" enctype="multipart/form-data">
+      <label for="card">GIF design</label>
+      <input id="card" type="file" name="card" required>
+      <button type="submit">Send to the presses</button>
+      <p data-status role="status"></p>
+    </form>
+<?php if ($msg): ?><p class="note" data-result="error"><?= htmlspecialchars($msg) ?></p><?php endif; ?>
 <?php if ($saved): ?>
-  <p>Pressed as cards/<?= htmlspecialchars($saved) ?>. <a href="cards/<?= rawurlencode($saved) ?>">See your card</a>.</p>
+    <p data-result="ok">Pressed as cards/<?= htmlspecialchars($saved) ?>. <a href="cards/<?= rawurlencode($saved) ?>">See your card</a>.</p>
 <?php endif; ?>
 
 <?php if ($cards): ?>
-  <h2>Hung in the studio</h2>
-  <ul class="hung">
-  <?php foreach ($cards as $c): ?>
-    <li><a href="<?= rawurlencode($c) ?>"><?= htmlspecialchars(basename($c)) ?></a></li>
-  <?php endforeach; ?>
-  </ul>
+    <h2>Hung in the studio</h2>
+    <ul class="hung">
+<?php foreach ($cards as $c): ?>
+      <li><a href="<?= rawurlencode($c) ?>"><?= htmlspecialchars(basename($c)) ?></a></li>
+<?php endforeach; ?>
+    </ul>
 <?php endif; ?>
+  </div>
 </main>
 
-<footer>Snow Globe Studio, by the bridge. Cards are collected before the thaw.</footer>
-</div>
+<footer><div class="wrap">Snow Globe Studio, by the bridge. Cards are collected before the thaw.</div></footer>
 </body>
 </html>

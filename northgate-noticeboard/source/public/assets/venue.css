@@ -1,0 +1,38 @@
+/* venue: northgate noticeboard */
+body[data-venue="northgate-noticeboard"]{--field:var(--cobalt)}
+
+.masthead{padding-bottom:0}
+.masthead .wrap{align-items:center}
+.scene{width:clamp(7rem,15vw,11rem)}
+
+.board{display:grid;grid-template-columns:14rem 1fr;gap:clamp(1.25rem,3vw,2.5rem);
+  padding:clamp(1.75rem,4vw,2.75rem) 0 0;align-items:start}
+.rail{background:var(--cobalt);color:var(--snow);padding:1.1rem 1.25rem}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail li+li{margin-top:.3rem}
+.rail a{display:block;padding:.45rem 0;font-family:var(--civic);font-weight:650;font-size:1rem;
+  color:var(--snow);text-decoration:none;border-bottom:2px solid transparent}
+.rail a:hover,.rail a:focus-visible,.rail a[aria-current="page"]{border-bottom-color:var(--lantern)}
+
+main{min-width:0;display:flex;justify-content:center}
+.sheet{position:relative;background:var(--snow);border:1px solid color-mix(in srgb,var(--night) 30%,var(--snow));
+  padding:clamp(1.35rem,3vw,2.25rem);white-space:pre-wrap;overflow-wrap:anywhere;
+  width:min(100%,42rem);line-height:1.72;box-shadow:0 8px 20px #17243c26}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-.5rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--lantern);box-shadow:0 1px 0 #a97c1e,inset 0 -1px 0 #d79f2b}
+.sheet::before{left:2rem}
+.sheet::after{right:2rem}
+
+/* three lanterns on a brass rail; the middle one is lit */
+.scene .lamp-dim .lamp-body{fill:none;stroke:#ffc44d;stroke-width:3}
+.scene .lamp-mid .lamp-body{fill:#ffc44d}
+.scene .lamp-mid{opacity:.45}
+@keyframes lamp-on{from{opacity:.45}to{opacity:1}}
+.scene[data-play] .lamp-mid{animation:lamp-on 420ms var(--ease) both}
+
+@media (max-width:60rem){
+  .board{grid-template-columns:1fr}
+  .rail ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+  .rail li+li{margin-top:0}
+  main{justify-content:flex-start}
+}
