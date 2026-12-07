@@ -13,7 +13,8 @@ body[data-venue="holly-picture-house"] { --field: #4e2235; --paper: #381d2b; col
   align-items: start;
 }
 .stage { align-self: center; }
-.stage .illustration { border: 4px double #be9565; background: #4c2032; }
+.stage .illustration { padding: 0; border: 0; }
+.stage .illustration::after { content: none; }
 .bill {
   position: relative;
   background: #f6e5bd;

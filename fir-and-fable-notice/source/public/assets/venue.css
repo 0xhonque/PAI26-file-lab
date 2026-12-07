@@ -14,7 +14,8 @@ body[data-venue="fir-and-fable-notice"] { --field: #1e4137; --paper: #ecdfcc; }
 .board h2 { color: #244337; }
 .board .notice { border: 4px double #8a795d; }
 .board .alert { margin: 0 0 1.2rem; }
-.strip .illustration { background: #294e40; border: 4px double #9e865f; }
+.strip .illustration { padding: 0; border: 0; }
+.strip .illustration::after { content: none; }
 .pinned { margin: 0; list-style: none; padding: 0; font: 650 1rem/1.35 var(--civic); }
 .pinned li { border-bottom: 1px solid var(--rule); }
 .pinned a { display: inline-flex; align-items: center; min-height: 44px; }

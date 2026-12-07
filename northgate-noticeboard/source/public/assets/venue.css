@@ -1,5 +1,7 @@
 body[data-venue="northgate-noticeboard"] { --field: #18384d; }
-.masthead .illustration { border-color: #be9165; background: #112e3f; }
+.masthead .illustration { padding: 0; border: 0; }
+.masthead .illustration::after { content: none; }
+.masthead .illustration img { aspect-ratio: 760 / 480; }
 .masthead h1 { max-width: 12ch; }
 
 .board {

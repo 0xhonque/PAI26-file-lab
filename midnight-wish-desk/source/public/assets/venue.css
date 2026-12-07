@@ -1,7 +1,9 @@
 body[data-venue="midnight-wish-desk"] { --field: #14293b; --paper: #152838; color: var(--snow); }
 .masthead { background-color: var(--paper); }
 .masthead h1 { color: #fff2d9; font-size: clamp(2.4rem, 5.1vw, 4.5rem); }
-.masthead .illustration { background: #142437; border-color: #887257; }
+.masthead .illustration { padding: 0; border: 0; }
+.masthead .illustration::after { content: none; }
+.masthead .illustration img { aspect-ratio: 760 / 480; }
 .counters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

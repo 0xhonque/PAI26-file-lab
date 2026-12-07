@@ -32,9 +32,9 @@ address-side postcard, a wish ledger and a ticket-shaped programme.
 ## Colour and motion
 
 Warm paper (`#F3EAD9`), dark ink (`#20282C`) and lantern gold (`#F5D28B`)
-connect the venues. The dark fields vary with the subject. Gold frames art and
-dates but never has to carry meaning on its own. Forms use native controls with
-visible labels and keyboard focus.
+connect the venues. The dark fields vary with the subject. Gold trims prints,
+illustrations and dates without carrying meaning on its own. Forms use native
+controls with visible labels and keyboard focus.
 
 Motion is confined to the masthead rule, album mounting corners, and a few
 illustrated details that settle once. The pages stay usable without JavaScript
