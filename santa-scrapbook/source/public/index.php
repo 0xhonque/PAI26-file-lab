@@ -34,24 +34,12 @@ $cards = glob('uploads/*.{png,jpg,jpeg}', GLOB_BRACE) ?: [];
 <header class="masthead">
   <div class="wrap">
     <div>
-      <h1>Santa's Postcard Scrapbook</h1>
+      <h1>Santa's&nbsp;Postcard Scrapbook</h1>
+      <p class="intro">Christmas greetings, kept by the town post.</p>
       <p class="dated">Northgate, 31 December, after dusk</p>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 260 150" role="presentation">
-        <g class="postmark">
-          <rect x="144" y="18" width="100" height="114" fill="#ffc44d"/>
-          <rect x="144" y="18" width="100" height="114" fill="none" stroke="#a31b45" stroke-width="9"
-                stroke-linecap="round" stroke-dasharray="0.01 12"/>
-          <path d="M194 34l17 28h-9l15 25h-9l15 25h-58l15-25h-9l15-25h-9z" fill="#a31b45"/>
-          <path d="M190 112h8v10h-8z" fill="#a31b45"/>
-        </g>
-        <g fill="none" stroke="#f3f6ff" stroke-width="2" stroke-linecap="round">
-          <path d="M10 50q13-9 26 0t26 0t26 0t26 0t27 0"/>
-          <path d="M10 74q13-9 26 0t26 0t26 0t26 0t27 0"/>
-          <path d="M10 98q13-9 26 0t26 0t26 0t26 0t27 0"/>
-        </g>
-      </svg>
+    <div class="scene illustration" aria-hidden="true">
+      <img src="assets/scene.svg" alt="" width="760" height="480">
     </div>
     <div class="rule"></div>
   </div>

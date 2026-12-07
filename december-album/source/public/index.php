@@ -38,7 +38,7 @@ Click a photo to open the original file.</p>
     <div class="plates">
 <?php foreach ($photos as $ph): ?>
       <figure<?= basename($ph['file'], '.png') === 'gingerbread-house' ? ' class="mid scene"' : '' ?>>
-        <a href="photos/<?= $ph['file'] ?>"><img src="photos/<?= $ph['file'] ?>" alt="<?= htmlspecialchars($ph['caption']) ?>"></a>
+        <a href="photos/<?= $ph['file'] ?>"><img src="photos/<?= $ph['file'] ?>" alt="<?= htmlspecialchars($ph['caption']) ?>" width="480" height="320"></a>
         <figcaption><?= htmlspecialchars($ph['caption']) ?>
         <a href="photos/<?= $ph['file'] ?>">original</a></figcaption>
       </figure>

@@ -36,7 +36,7 @@ $notes = glob('notices/*.txt') ?: [];
   <div class="wrap">
     <div>
       <h1>Fir &amp; Fable Bookshop</h1>
-      <p class="sub">corner of Pine Street, since 1987</p>
+      <p class="intro">At the corner of Pine Street since 1987.</p>
       <p class="dated">Northgate, 30 December, after dusk</p>
     </div>
     <nav aria-label="Shop pages">
@@ -92,17 +92,8 @@ Reprint from the sealed original before opening:
 <?php endif; ?>
     </main>
     <div class="strip">
-      <div class="scene" aria-hidden="true">
-        <svg viewBox="0 0 200 240" role="presentation">
-          <rect x="26" y="14" width="148" height="208" fill="#17243c" stroke="#f3f6ff" stroke-width="6"/>
-          <path d="M100 17v202M29 118h142" fill="none" stroke="#f3f6ff" stroke-width="6"/>
-          <path d="M44 40v26M60 170v24" fill="none" stroke="#f3f6ff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
-          <path d="M20 232h160" fill="none" stroke="#f3f6ff" stroke-width="5" stroke-linecap="round"/>
-          <g class="bookmark">
-            <path d="M121 17h20v183l-10-10-10 10z" fill="#ffc44d"/>
-            <path d="M131 139l1.93 5.35 5.68 .17-4.49 3.48 1.59 5.46-4.7-3.2-4.7 3.2 1.59-5.46-4.49-3.48 5.68-.17z" fill="#17243c"/>
-          </g>
-        </svg>
+      <div class="scene illustration" aria-hidden="true">
+        <img src="assets/scene.svg" alt="" width="760" height="480">
       </div>
     </div>
   </div>

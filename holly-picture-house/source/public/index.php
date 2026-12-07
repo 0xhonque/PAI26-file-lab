@@ -17,6 +17,7 @@ $page = $_GET['page'] ?? 'pages/coming-soon.txt';
   <div class="wrap">
     <div>
       <h1>The Holly Picture House</h1>
+      <p class="intro">The last programme of the year, with cocoa at intermission.</p>
       <p class="dated">Northgate, 31 December, after dusk</p>
     </div>
     <nav aria-label="Picture house pages">
@@ -33,18 +34,8 @@ $page = $_GET['page'] ?? 'pages/coming-soon.txt';
 <main class="layout">
   <div class="wrap">
     <div class="stage">
-      <div class="scene" aria-hidden="true">
-        <svg viewBox="0 0 320 68" role="presentation">
-          <g class="valance-l">
-            <path d="M0 12H140V50a14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0Z" fill="#ffc44d"/>
-            <path d="M0 20H140" fill="none" stroke="#17243c" stroke-width="2"/>
-          </g>
-          <g class="valance-r">
-            <path d="M320 12H180V50a14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0Z" fill="#ffc44d"/>
-            <path d="M180 20H320" fill="none" stroke="#17243c" stroke-width="2"/>
-          </g>
-          <path d="M160 14L166 32 185 32 170 43 176 61 160 50 144 61 150 43 135 32 154 32Z" fill="#ffc44d"/>
-        </svg>
+      <div class="scene illustration" aria-hidden="true">
+        <img src="assets/scene.svg" alt="" width="760" height="480">
       </div>
     </div>
     <div class="bill"><?php include $page; ?></div>

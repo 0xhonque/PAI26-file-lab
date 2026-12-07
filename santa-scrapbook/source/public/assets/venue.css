@@ -1,39 +1,27 @@
-/* venue: santa scrapbook */
-body[data-venue="santa-scrapbook"]{--field:var(--cherry)}
+body[data-venue="santa-scrapbook"] { --field: #672b39; --paper: #f1e3d9; }
+.masthead h1 { font-size: clamp(2.4rem, 4.6vw, 4.1rem); }
+.masthead .illustration { background: #492d33; border-color: #c8946a; }
 
-.masthead .wrap{align-items:center}
-
-/* the postmark seats once: 6px above rest, from -8 degrees */
-.scene .postmark{transform-box:fill-box;transform-origin:50% 50%}
-@keyframes stamp-seat{from{transform:translateY(-6px) rotate(-8deg)}to{transform:none}}
-.scene[data-play] .postmark{animation:stamp-seat 420ms var(--ease) both}
-
-/* one snow gatefold under the cherry cover, joined at the lantern rule */
-body[data-venue="santa-scrapbook"] .layout{padding-top:0}
-.gatefold{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(13rem,19rem);
-  background:var(--snow);border:1px solid color-mix(in srgb,var(--night) 24%,var(--snow));border-top:0}
-.face{padding:clamp(1.35rem,3vw,2.25rem);min-width:0}
-.seam{background:color-mix(in srgb,var(--night) 22%,var(--snow))}
-
-.stamp{margin:1.15rem 0 0;border-color:var(--cherry);color:var(--cherry)}
-.stamp strong{display:block;margin-top:.35rem;font-family:var(--display);font-weight:700;font-size:1.125rem;
-  line-height:1.4;color:var(--night);word-break:break-word}
-
-.filed{list-style:none;margin:.35rem 0 0;padding:0;font-family:var(--civic)}
-.filed li{border-bottom:1px solid color-mix(in srgb,var(--night) 16%,var(--snow))}
-.filed li:last-child{border-bottom:0}
-.filed a{position:relative;display:block;padding:.5rem 0 .5rem 1.25rem;font-weight:650;font-size:1rem;
-  color:var(--cherry);text-decoration:none}
-.filed a::before{content:"";position:absolute;left:0;top:50%;width:.75rem;height:3px;margin-top:-1.5px;
-  background:var(--lantern)}
-.filed a:hover,.filed a:focus-visible{text-decoration:underline}
-
-.take{margin:.9rem 0 0;font-family:var(--civic);font-weight:550;font-size:.9375rem;
-  color:color-mix(in srgb,var(--night) 72%,var(--snow))}
-
-[data-result]:focus-visible{outline:3px solid var(--night);outline-offset:3px}
-
-@media (max-width:52rem){
-  .gatefold{grid-template-columns:1fr}
-  .seam{height:2px}
+.gatefold {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 0 minmax(13rem, 1fr);
+  border: 1px solid #b6987b;
+  border-top: 6px solid transparent;
+  background:
+    linear-gradient(var(--snow), var(--snow)) padding-box,
+    repeating-linear-gradient(122deg, #874554 0 13px, #f0e5d0 13px 23px, #486660 23px 36px, #f0e5d0 36px 46px) border-box;
+}
+.face { min-width: 0; padding: var(--pad); }
+.face:last-child { background: #efdfcd; border-left: 1px dashed #ae8d71; }
+.face h2 { color: #662a3b; }
+.stamp { margin-top: 1rem; color: #67283a; border-color: #964f59; font-family: var(--civic); }
+.stamp strong { display: block; margin-top: .5rem; color: var(--ink); }
+.filed { list-style: none; margin: 0; padding: 0; font: 600 1rem/1.4 var(--civic); }
+.filed li { border-bottom: 1px solid #cbad8e; }
+.filed a { display: flex; align-items: center; min-height: 44px; }
+.take { margin: 1rem 0 0; font-family: var(--civic); color: var(--muted); }
+.take a { color: #67283a; }
+@media (max-width: 45rem) {
+  .gatefold { grid-template-columns: minmax(0, 1fr); }
+  .face:last-child { border-left: 0; border-top: 1px dashed #ae8d71; }
 }

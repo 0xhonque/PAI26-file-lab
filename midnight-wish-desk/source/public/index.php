@@ -27,33 +27,19 @@ $cry = $_GET['cry'] ?? null;
 <header class="masthead">
   <div class="wrap">
     <div>
-      <h1>The Midnight Wish Desk</h1>
+      <h1>The&nbsp;Midnight Wish&nbsp;Desk</h1>
+      <p class="intro">A place for New Year's wishes before the bells ring.</p>
       <p class="dated">Northgate, 31 December, after dusk</p>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 260 150" role="presentation">
-        <circle cx="130" cy="7" r="5" fill="none" stroke="#ffc44d" stroke-width="3"/>
-        <path d="M130 12c-12 0-19 7-21 17l-1 10c-1 11-7 23-15 36l-5 9h84l-5-9c-8-13-14-25-15-36l-1-10c-2-10-9-17-21-17z"
-              fill="#ffc44d"/>
-        <path d="M98 76h64" stroke="#17243c" stroke-width="2"/>
-        <g class="clapper">
-          <path d="M130 76v14" stroke="#17243c" stroke-width="2"/>
-          <circle cx="130" cy="96" r="6" fill="#17243c"/>
-        </g>
-        <path d="M46 104h146l22 22v20H46z" fill="#f3f6ff"/>
-        <path d="M192 104l22 22h-22z" fill="#cdd8ee"/>
-        <path d="M192 104v22h22" fill="none" stroke="#17243c" stroke-width="2"/>
-        <g stroke="#8b9cba" stroke-width="2" stroke-linecap="round">
-          <path d="M62 120h118M62 130h130M62 140h88"/>
-        </g>
-      </svg>
+    <div class="scene illustration" aria-hidden="true">
+      <img src="assets/scene.svg" alt="" width="760" height="480">
     </div>
     <div class="rule"></div>
   </div>
 </header>
 
-<div class="layout">
-  <div class="wrap">
+<main class="layout">
+  <div class="wrap counters">
     <section class="panel desk">
       <h2>Leave a wish</h2>
       <p class="story">Write a wish for the new year. The desk keeps your letter and stamps
@@ -70,7 +56,7 @@ $cry = $_GET['cry'] ?? null;
       <?php endif; ?>
     </section>
 
-    <main class="alcove on-dark">
+    <section class="alcove on-dark">
       <h2>The town crier</h2>
       <p class="story">For the midnight announcement, the crier reads aloud any page he is
       handed. He has already practiced his opening.</p>
@@ -84,9 +70,9 @@ $cry = $_GET['cry'] ?? null;
       <?php if ($cry !== null): ?>
         <div class="read" data-result="read"><?php include $cry; ?></div>
       <?php endif; ?>
-    </main>
+    </section>
   </div>
-</div>
+</main>
 
 <footer><div class="wrap">Northgate. The desk is open until the bells finish.</div></footer>
 </body>

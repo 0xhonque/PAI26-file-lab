@@ -1,11 +1,7 @@
 (function () {
-  var root = document.documentElement;
-  root.dataset.js = "on";
-
-  // one orchestrated arrival: rule pass, then the venue object plays once
   requestAnimationFrame(function () { document.body.dataset.enter = ""; });
 
-  var scene = document.querySelector(".scene");
+  var scene = document.querySelector(".plates .scene");
   if (scene && "IntersectionObserver" in window) {
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

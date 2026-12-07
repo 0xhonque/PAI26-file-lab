@@ -1,28 +1,20 @@
-/* venue: midnight wish desk */
-body[data-venue="midnight-wish-desk"]{--field:var(--night);background:var(--night);color:var(--snow)}
-
-/* the clapper swings once: -14 degrees, then +8, then rest */
-.scene .clapper{transform-box:fill-box;transform-origin:50% 0}
-@keyframes clapper-swing{0%{transform:rotate(-14deg)}62%{transform:rotate(8deg)}100%{transform:rotate(0)}}
-.scene[data-play] .clapper{animation:clapper-swing 520ms var(--ease) both}
-
-.desk{color:var(--night);max-width:46rem}
-.receipt{margin:1.15rem 0 0}
-.receipt code{font-family:var(--civic);font-weight:700;font-size:1rem}
-
-/* the crier's alcove: an open night panel, marked by the lantern rule */
-.alcove{background:transparent;margin:clamp(1.5rem,4vw,2.5rem) 0 0;
-  padding:clamp(1.35rem,3vw,2rem) 0 0;border-top:3px solid var(--lantern)}
-.alcove h2{color:var(--snow)}
-.alcove label{color:var(--snow)}
-.alcove a{color:var(--lantern)}
-.alcove button{background:var(--lantern);border-color:var(--lantern);color:var(--night)}
-.alcove button:hover{background:var(--snow);border-color:var(--snow);color:var(--night)}
-.alcove [data-status]{color:color-mix(in srgb,var(--snow) 76%,var(--night))}
-.alcove .read{margin-top:1.15rem}
-[data-result]:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
-.desk [data-result]:focus-visible{outline-color:var(--night)}
-
-body[data-venue="midnight-wish-desk"] footer{
-  border-top-color:color-mix(in srgb,var(--snow) 20%,var(--night));
-  color:color-mix(in srgb,var(--snow) 68%,var(--night))}
+body[data-venue="midnight-wish-desk"] { --field: #14293b; --paper: #152838; color: var(--snow); }
+.masthead { background-color: var(--paper); }
+.masthead h1 { color: #fff2d9; font-size: clamp(2.4rem, 5.1vw, 4.5rem); }
+.masthead .illustration { background: #142437; border-color: #887257; }
+.counters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 3.8vw, 3rem);
+  align-items: start;
+}
+.desk { color: var(--ink); border: 4px double #a59172; }
+.receipt { margin: 1rem 0 0; font-family: var(--civic); }
+.receipt code { font: 750 1rem/1.4 var(--civic); }
+.alcove { padding: var(--pad); border: 1px solid #a99173; background: #203949; }
+.alcove h2, .alcove a { color: var(--lantern); }
+.alcove button { background: var(--lantern); border-color: var(--lantern); color: var(--night); }
+.alcove button:hover { background: var(--snow); border-color: var(--snow); }
+.alcove .read { margin-top: 1.1rem; background: #152838; border-color: #a99173; }
+footer { color: #e9d9ba; border-color: #a99173; }
+@media (max-width: 54rem) { .counters { grid-template-columns: minmax(0, 1fr); } }
