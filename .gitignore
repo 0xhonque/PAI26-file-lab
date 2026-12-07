@@ -1,0 +1,8 @@
+ch2-postcard/uploads/*
+*/source/public/uploads/*
+*/source/public/wishes/*
+*/source/public/cards/*
+!*/source/public/uploads/.gitkeep
+!*/source/public/wishes/.gitkeep
+!*/source/public/cards/.gitkeep
+.DS_Store
